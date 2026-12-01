@@ -7,7 +7,9 @@ plugins {
 }
 
 group = 'vt.reactivews'
-version = providers.gradleProperty('releaseVersion').orElse('2.0-SNAPSHOT').get()
+version = providers.gradleProperty('releaseVersion')
+        .orElse(providers.fileContents(layout.projectDirectory.file('VERSION')).asText.map { it.trim() })
+        .get()
 description = 'Reactive websocket subscription routing for Java.'
 
 def coverageClassExcludes = ['wsx/demo/**']
@@ -162,6 +164,7 @@ publishing {
     publications {
         mavenJava(MavenPublication) {
             from components.java
+            artifactId = 'reactivewebsockets'
             pom {
                 name = 'ReactiveWebsockets'
                 description = project.description
