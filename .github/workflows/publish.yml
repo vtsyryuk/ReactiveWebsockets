@@ -52,7 +52,7 @@ jobs:
           cp build/libs/*.jar build/distributions/*.tar build/distributions/*.zip release-assets/
           cp build/publications/mavenJava/pom-default.xml "release-assets/reactivewebsockets-$RELEASE_VERSION.pom"
           cp build/publications/mavenJava/module.json "release-assets/reactivewebsockets-$RELEASE_VERSION.module"
-          (cd release-assets && sha256sum * > SHA256SUMS)
+          (cd release-assets && sha256sum -- ./* > SHA256SUMS)
       - name: Retain verified release assets
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
