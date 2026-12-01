@@ -74,15 +74,7 @@ Analysis, activation, coverage, and quality-gate behavior are documented in [the
 
 ## Publish
 
-Packages are deployed to GitHub Packages by the `Publish` workflow when a GitHub release is created, or when the workflow is run manually.
-
-```bash
-./gradlew publish -PreleaseVersion=2.0.0
-```
-
-To run the same publish path locally, provide GitHub Packages credentials through `gpr.user`/`gpr.key` Gradle properties or `GITHUB_ACTOR`/`GITHUB_TOKEN` environment variables.
-
-The published library artifacts exclude the demo server and browser UI. The runnable application distribution still includes them through a separate demo jar used by `./gradlew run`, Docker, and Render.
+See **Versioned packages and deployment archives** below for current coordinates and release instructions.
 
 ## Basic Usage
 
@@ -175,3 +167,31 @@ This keeps the shared state small and explicit: reconnect timers, close events, 
 - Internal RxJava subjects are serialized for safe concurrent websocket callbacks.
 - Reconnection retry timers and late successful sessions are disposed when `AutoReconnection.close()` is called.
 - Timestamps use `java.time.Instant` and serialize as ISO-8601 strings.
+
+## Versioned packages and deployment archives
+
+Current release: **2.0.2** (tag `v2.0.2`). Java 25 is required.
+
+Maven coordinates: `vt.reactivews:reactivewebsockets:2.0.2`. The Maven-compatible repository is `https://maven.pkg.github.com/vtsyryuk/ReactiveWebsockets`.
+
+```groovy
+repositories {
+    mavenCentral()
+    maven {
+        url = uri('https://maven.pkg.github.com/vtsyryuk/ReactiveWebsockets')
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+dependencies { implementation 'vt.reactivews:reactivewebsockets:2.0.2' }
+```
+
+GitHub Packages requires authentication for downloads, including public Maven packages. For local consumers use a classic token with `read:packages`; for another repository's Actions workflow, grant that repository package access and use its `GITHUB_TOKEN`. Keep credentials in environment variables or secrets. This is a Maven-compatible GitHub registry, not Maven Central.
+
+[Download release artifacts](https://github.com/vtsyryuk/ReactiveWebsockets/releases/tag/v2.0.2) for direct deployment or offline testing: library/demo JARs, sources, Javadoc, POM/module metadata, application ZIP/TAR archives with dependencies and launch scripts, and `SHA256SUMS`. Extract the application archive and run its `bin/` launcher; set `PORT` to choose the demo's HTTP port. Verify downloads with `sha256sum -c SHA256SUMS`.
+
+The Publish workflow validates every PR, starts the packaged demo and checks `/health`. Publishing a `v<VERSION>` GitHub release publishes the Maven package, resolves it from a fresh Gradle consumer, and attaches verified release files. Manual runs only validate unless `publish` is enabled; publishing requires an existing tag/release at exactly the verified commit. Update `VERSION` before the next release. Existing versions and release assets are never overwritten.
+
+The canonical Maven artifact ID is lowercase `reactivewebsockets`; use the coordinates above for this release.
