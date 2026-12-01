@@ -8,10 +8,10 @@ cleanup() {
 }
 trap cleanup EXIT
 archive=$(find build/distributions -maxdepth 1 -name '*.tar' -print -quit)
-test -n "$archive"
+[[ -n "$archive" ]]
 tar -xf "$archive" -C "$work"
 launcher=$(find "$work" -type f -path '*/bin/*' ! -name '*.bat' -print -quit)
-test -n "$launcher"
+[[ -n "$launcher" ]]
 PORT=18080 "$launcher" > "$work/demo.log" 2>&1 &
 pid=$!
 if ! curl --fail --silent --show-error --max-time 2 --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:18080/health > "$work/health.json"; then

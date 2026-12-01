@@ -79,7 +79,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.verify.outputs.tag }}
         run: |
-          test "$(git rev-parse HEAD)" = "$VERIFIED_SHA"
+          [[ "$(git rev-parse HEAD)" == "$VERIFIED_SHA" ]]
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
