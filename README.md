@@ -16,9 +16,9 @@ ReactiveWebsockets is a small Java library for routing websocket subscribe/unsub
 
 | Build | Line Coverage | Branch Coverage | Instruction Coverage | Workflow Run |
 | --- | ---: | ---: | ---: | --- |
-| ✅ Passing | 98.21% | 87.84% | 98.03% | [#161](https://github.com/vtsyryuk/ReactiveWebsockets/actions/runs/53066422055) |
+| ✅ Passing | 98.21% | 87.84% | 98.03% | [#162](https://github.com/vtsyryuk/ReactiveWebsockets/actions/runs/53066724274) |
 
-Last updated from `master` at 2027-01-01 01:04 UTC for commit `ba4a84b`.
+Last updated from `master` at 2027-01-01 01:07 UTC for commit `4ff4b00`.
 <!-- ci-status:end -->
 
 ## Project Links
